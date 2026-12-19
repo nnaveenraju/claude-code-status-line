@@ -320,7 +320,7 @@ if [ "$HAS_BC" -eq 1 ]; then
       # Hourly rate from oldest other session's birth time
       agg_start=$CURRENT_TIME
       for sf in $other_session_files; do
-        sf_birth=$(stat -f %B "$sf" 2>/dev/null || stat -c %W "$sf" 2>/dev/null || echo "$CURRENT_TIME")
+        sf_birth=$(stat -c %W "$sf" 2>/dev/null || stat -f %B "$sf" 2>/dev/null || echo "$CURRENT_TIME")
         [ "$sf_birth" -gt 0 ] && [ "$sf_birth" -lt "$agg_start" ] && agg_start=$sf_birth
       done
       agg_elapsed=$((CURRENT_TIME - agg_start))
